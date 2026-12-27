@@ -26,6 +26,10 @@ An interactive healthcare operations and analytics project inspired by nearly ei
 
 ![Room Management](dashboard_rooms.png)
 
+### Inpatient Analytics
+
+![Inpatient Analytics Dashboard](dashboard_inpatient.png)
+
 ## Emergency Department Analytics
 
 ![Emergency Department](dashboard_ed.png)
