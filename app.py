@@ -25,10 +25,11 @@ st.caption("Healthcare IT portfolio project | Synthetic data")
 
 st.sidebar.button("Refresh Data")
 
-overview, emergency, rooms = st.tabs([
+overview, emergency, rooms, inpatient = st.tabs([
     "Hospital Overview",
     "Emergency Department",
-    "Room Management"
+    "Room Management",
+    "Inpatient Analytics"
 ])
 
 with overview:
@@ -172,3 +173,54 @@ with emergency:
     )
 
     st.plotly_chart(fig)
+with inpatient:
+    st.header("Inpatient Analytics")
+
+    summary = query(
+        "SELECT * FROM vw_inpatient_executive_summary"
+    ).iloc[0]
+
+    c1, c2, c3, c4 = st.columns(4)
+
+    c1.metric("Total Admissions",
+              summary["total_admissions"])
+
+    c2.metric("Current Patients",
+              summary["current_patients"])
+
+    c3.metric("Discharges",
+              summary["total_discharges"])
+
+    c4.metric(
+        "Average Length of Stay",
+        f'{summary["avg_length_of_stay_days"]} days'
+    )
+
+    admissions = query("""
+        SELECT department_name,
+               SUM(admission_status = 'Currently Admitted')
+                   AS current_patients,
+               SUM(admission_status = 'Discharged')
+                   AS discharged_patients
+        FROM vw_inpatient_metrics
+        GROUP BY department_name
+    """)
+
+    admissions["current_patients"] = pd.to_numeric(
+        admissions["current_patients"]
+    )
+
+    admissions["discharged_patients"] = pd.to_numeric(
+        admissions["discharged_patients"]
+    )
+
+    fig = px.bar(
+        admissions,
+        x="department_name",
+        y=["current_patients", "discharged_patients"],
+        title="Inpatient Census by Department",
+        barmode="group"
+    )
+
+    st.plotly_chart(fig)
+    st.dataframe(admissions, hide_index=True)
