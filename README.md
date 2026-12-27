@@ -1,222 +1,86 @@
-\# Hospital Operations Dashboard
+# Hospital Operations Dashboard
 
-
-
-An interactive hospital operations and analytics project built using MySQL and Python. Inspired by nearly eight years of experience working in an emergency department, this project simulates patient flow, hospital capacity, room management, and clinical operations.
-
-
-
-\## Project Overview
-
-
-
-\- 11 hospital departments
-
-\- 361 patient rooms
-
-\- 1,000 synthetic patients
-
-\- 815 emergency department encounters
-
-\- 168 inpatient admissions
-
-\- Interactive dashboards connected directly to MySQL
-
-
-
-\## Dashboard Features
-
-
-
-\### Hospital Overview
-
-\- Department occupancy
-
-\- Available and occupied rooms
-
-\- Automated capacity alerts
-
-\- Patient placement queues
-
-
-
-\### Emergency Department
-
-\- Current patient census
-
-\- ED waiting room tracking
-
-\- ESI acuity analysis
-
-\- Average patient wait times
-
-\- Admission rates
-
-
-
-\### Room Management
-
-\- Interactive department selection
-
-\- Color-coded room statuses
-
-\- Patient room assignments
-
-\- Room availability tracking
-
-
-
-\### Inpatient Analytics
-
-\- Admissions and discharges
-
-\- Current inpatient census
-
-\- Average length of stay
-
-\- Department-level analytics
-
-
-
-\## Technical Skills Demonstrated
-
-
-
-\- Relational database design
-
-\- Primary and foreign keys
-
-\- SQL joins and aggregate functions
-
-\- Window functions
-
-\- SQL views
-
-\- Stored procedures
-
-\- Transactions and error handling
-
-\- Data integrity testing
-
-\- Python programming
-
-\- Interactive data visualization
-
-\- Role-based database access
-
-
-
-\## Technologies Used
-
-
-
-\- MySQL
-
-\- MySQL Workbench
-
-\- Python 3.13
-
-\- Streamlit
-
-\- Pandas
-
-\- Plotly
-
-\- GitHub
-
-
-
-\## Database Architecture
-
-
-
-!\[Hospital ER Diagram](1.1%20hospital\_erd.png)
-
-
-
-\## Running the Project Locally
-
-
-
-1\. Import the SQL database export into MySQL.
-
-2\. Create a read-only database account.
-
-3\. Install Python and the required packages:
-
-
-
-&#x20;  ```bash
-
-&#x20;  python -m pip install -r requirements.txt
-
-&#x20;  ```
-
-
-
-4\. Create a local `.streamlit/secrets.toml` file:
-
-
-
-&#x20;  ```toml
-
-&#x20;  \[mysql]
-
-&#x20;  host = "localhost"
-
-&#x20;  port = 3306
-
-&#x20;  database = "hospital\_operations"
-
-&#x20;  user = "hospital\_dashboard"
-
-&#x20;  password = "YOUR\_PASSWORD"
-
-&#x20;  ```
-
-
-
-5\. Launch the dashboard:
-
-
-
-&#x20;  ```bash
-
-&#x20;  python -m streamlit run app.py --server.address 127.0.0.1
-
-&#x20;  ```
-
-
-
-\## Data Privacy
-
-
-
-All patient information is synthetic. This project does not contain actual patient records or protected health information and is intended for educational and portfolio demonstration purposes.
-
-
-
-\## Author
-
-
-
-Jon Taylor
-
-
-
-IT and Cybersecurity student with nearly eight years of emergency department experience, pursuing a career in healthcare IT, clinical applications, and data analytics.
-## Dashboard Screenshots
-
-### Hospital Overview
+An interactive healthcare operations and analytics project inspired by nearly eight years of emergency department experience. Built with MySQL and Python using entirely synthetic patient data.
 
 ![Hospital Overview](dashboard_overview.png)
 
-### Room Management
+## Project Overview
+
+- 11 hospital departments
+- 361 patient rooms
+- 1,000 synthetic patients
+- 815 emergency department encounters
+- 168 inpatient admissions
+
+## Features
+
+- Hospital capacity and occupancy monitoring
+- Automated department capacity alerts
+- Emergency department census and waiting room
+- ESI acuity and wait-time analytics
+- Interactive room management
+- Inpatient admission and discharge analytics in SQL
+- Patient placement, transfer and room cleaning workflows
+
+## Room Management
 
 ![Room Management](dashboard_rooms.png)
 
-### Emergency Department
+## Emergency Department Analytics
 
 ![Emergency Department](dashboard_ed.png)
 
+## Database Architecture
 
+![Hospital ER Diagram](1.1%20hospital_erd.png)
+
+## Technologies Used
+
+- MySQL and MySQL Workbench
+- Python 3.13
+- Streamlit
+- Pandas
+- Plotly
+- GitHub
+
+## Technical Skills Demonstrated
+
+- Relational database design
+- Primary and foreign keys
+- SQL joins, views and window functions
+- Stored procedures and transactions
+- Database integrity testing
+- Read-only database access
+- Interactive data visualization
+
+## Running Locally
+
+1. Create the hospital_operations database in MySQL.
+2. Import the included Jons 1.1.sql database export.
+3. Create a read-only database account with SELECT access.
+4. Install Python and run:
+
+       python -m pip install -r requirements.txt
+
+5. Create a local .streamlit/secrets.toml file:
+
+       [mysql]
+       host = "localhost"
+       port = 3306
+       database = "hospital_operations"
+       user = "hospital_dashboard"
+       password = "YOUR_PASSWORD"
+
+6. Launch the dashboard:
+
+       python -m streamlit run app.py --server.address 127.0.0.1
+
+## Data Privacy
+
+All patient information is synthetic. No actual patient records or protected health information are included. This project is intended for educational and portfolio demonstration purposes.
+
+## Author
+
+Jon Taylor
+
+IT and Cybersecurity student pursuing a career in healthcare IT, clinical applications, and data analytics.
